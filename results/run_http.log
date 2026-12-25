@@ -1,0 +1,20 @@
+== http
+  run 1 blood ns=956306462 wall=0.958s
+  run 1 rust  ns=986416591 wall=0.988s
+  run 1 c     ns=967081191 wall=0.968s
+  run 2 blood ns=973781114 wall=0.976s
+  run 2 rust  ns=972494818 wall=0.974s
+  run 2 c     ns=974979455 wall=0.976s
+  run 3 blood ns=972588626 wall=0.974s
+  run 3 rust  ns=968920077 wall=0.970s
+  run 3 c     ns=962543354 wall=0.964s
+  run 4 blood ns=950612570 wall=0.952s
+  run 4 rust  ns=961182434 wall=0.963s
+  run 4 c     ns=973348593 wall=0.975s
+  run 5 blood ns=966873070 wall=0.968s
+  run 5 rust  ns=983936217 wall=0.986s
+  run 5 c     ns=968260964 wall=0.970s
+  blood ns min=950.61ms med=966.87ms
+  rust  ns min=961.18ms med=972.49ms
+  c     ns min=962.54ms med=968.26ms
+wrote /home/jvr0x/dev/blood-bench/results/results_http.json

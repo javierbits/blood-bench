@@ -1,0 +1,18 @@
+# generated corpora (regenerate with gen/gen)
+data/
+
+# build artifacts
+gen/gen
+c/bench
+blood/bench
+rust/target/
+
+# video render byproducts
+video/out/frames/
+video/out/*.wav
+video/out/*.log
+video/audio/
+video/node_modules/
+
+# scratch
+.DS_Store

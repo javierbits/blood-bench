@@ -1,0 +1,7 @@
+/// Benchmark suite: parse_int, json, sort, csv, http.
+Package {
+    name: "bench"
+    src: "."
+    entry: "bench.main"
+    caps: [.Fs, .Env, .Stdio, .Net]
+}
