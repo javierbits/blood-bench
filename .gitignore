@@ -12,7 +12,11 @@ video/out/frames/
 video/out/*.wav
 video/out/*.log
 video/audio/
-video/node_modules/
+video/node_modules
 
 # scratch
 .DS_Store
+
+# video QA scratch
+video/out/qa/
+video/out/preview-*.png

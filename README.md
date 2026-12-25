@@ -26,6 +26,17 @@ on CSV and sorting, 1.6× behind on integer parsing, and 2.6–3.9× behind C on
 syscall-bound and identical in all three. Library/algorithm choice moved results far more than the
 language did (see [Optimization notes](#optimization-notes)).
 
+## Video
+
+[![Blood vs Rust vs C benchmark video](video/out/poster.png)](video/out/blood-vs-rust-vs-c.mp4)
+
+**[▶ Watch the 51 s comparison video](video/out/blood-vs-rust-vs-c.mp4)** — 1920×1080, 30 fps,
+150 BPM cypherpunk synth track, animated bars per category, logos in each language's color, and
+a verdict at the end. Slides: intro → parse int → JSON → sort → CSV → HTTP → build time + binary
+size → verdict. Everything in the video is generated from `results/*.json`; the render pipeline
+(scene, music synth, capture, mux) lives in [`video/`](video/README.md) and rebuilds with
+`video/src/build.sh`.
+
 ## Setup
 
 - **Machine:** 20-core Arm Linux (aarch64), 10 cores up to 3.9 GHz + 10 cores up to 2.8 GHz
@@ -380,6 +391,9 @@ python3 scripts/run.py --runs 5 --only http --pin-client 19 --pin-server 18 --ou
 
 # 4. build time + binary size (5 runs each)
 python3 scripts/build_bench.py
+
+# 5. video (scene frames + synth music + mux; needs playwright + ffmpeg)
+cd video && ./src/build.sh
 ```
 
 `scripts/run.py` fails if any checksum differs across languages or runs. Full raw output is in
@@ -399,5 +413,8 @@ blood-bench/
 ├── scripts/build_bench.py # clean/incremental build time + binary size
 ├── data/                  # generated corpora (gitignored; regenerate with gen/gen)
 ├── results/               # results.json, build.json + raw logs
-└── video/                 # benchmark comparison video (scene, music, render pipeline)
+└── video/                 # comparison video
+    ├── render/            # canvas scene (scenes.js), timeline.json, logos
+    ├── src/               # timeline generator, music synth, frame capture, build.sh
+    └── out/               # blood-vs-rust-vs-c.mp4, poster.png, sheet.jpg
 ```

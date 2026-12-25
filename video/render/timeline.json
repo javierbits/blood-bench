@@ -1,0 +1,337 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "duration": 51.2,
+ "bpm": 150,
+ "beat": 0.4,
+ "bar": 1.6,
+ "slide": 6.4,
+ "slides": [
+  {
+   "id": "intro",
+   "start": 0.0,
+   "dur": 6.4
+  },
+  {
+   "id": "parse_int",
+   "start": 6.4,
+   "dur": 6.4,
+   "num": "01",
+   "title": "PARSE INT",
+   "kicker": "WORKLOAD 01 / 06",
+   "sub": "5,000,000 decimal ints \u00b7 49.4 MB \u00b7 5 passes",
+   "unit": "ms",
+   "hint": "LOWER IS BETTER",
+   "rows": [
+    {
+     "lang": "blood",
+     "value": 37.5743,
+     "label": "37.6",
+     "extra": "1.32 GB/s",
+     "ver": "0.0.23"
+    },
+    {
+     "lang": "rust",
+     "value": 23.1694,
+     "label": "23.2",
+     "extra": "2.13 GB/s",
+     "ver": "1.99"
+    },
+    {
+     "lang": "c",
+     "value": 23.5671,
+     "label": "23.6",
+     "extra": "2.10 GB/s",
+     "ver": "clang 18.1.3"
+    }
+   ],
+   "winner": "rust",
+   "winnerNote": "+1.7% vs runner-up",
+   "checksum": "sum=12498670388785185",
+   "note": "scalar digit loops \u00b7 no SIMD"
+  },
+  {
+   "id": "json",
+   "start": 12.8,
+   "dur": 6.4,
+   "num": "02",
+   "title": "JSON",
+   "kicker": "WORKLOAD 02 / 06",
+   "sub": "30,000 objects \u00b7 4.48 MB DOM \u00b7 parse + serialize",
+   "unit": "ms",
+   "hint": "LOWER IS BETTER",
+   "rows": [
+    {
+     "lang": "blood",
+     "parse": 5.6347,
+     "write": 4.7021,
+     "parseLabel": "5.63",
+     "writeLabel": "4.70",
+     "totalLabel": "10.34",
+     "ver": "0.0.23"
+    },
+    {
+     "lang": "rust",
+     "parse": 4.3337,
+     "write": 3.3188,
+     "parseLabel": "4.33",
+     "writeLabel": "3.32",
+     "totalLabel": "7.65",
+     "ver": "1.99"
+    },
+    {
+     "lang": "c",
+     "parse": 1.6539,
+     "write": 1.1834,
+     "parseLabel": "1.65",
+     "writeLabel": "1.18",
+     "totalLabel": "2.84",
+     "ver": "clang 18.1.3"
+    }
+   ],
+   "winner": "c",
+   "winnerNote": "total 2.7\u00d7 Rust \u00b7 3.6\u00d7 Blood",
+   "checksum": "out_len=4477853 \u00b7 fnv=5791834730328797935",
+   "note": "Blood std.json \u00b7 Rust sonic-rs \u00b7 C yyjson"
+  },
+  {
+   "id": "sort",
+   "start": 19.200000000000003,
+   "dur": 6.4,
+   "num": "03",
+   "title": "SORT",
+   "kicker": "WORKLOAD 03 / 06",
+   "sub": "5,000,000 random u64 \u00b7 16-bit LSD radix \u00b7 4 passes",
+   "unit": "ms",
+   "hint": "LOWER IS BETTER",
+   "rows": [
+    {
+     "lang": "blood",
+     "value": 53.4361,
+     "label": "53.4",
+     "extra": "93.6M elem/s",
+     "ver": "0.0.23"
+    },
+    {
+     "lang": "rust",
+     "value": 55.9121,
+     "label": "55.9",
+     "extra": "89.4M elem/s",
+     "ver": "1.99"
+    },
+    {
+     "lang": "c",
+     "value": 55.6465,
+     "label": "55.6",
+     "extra": "89.9M elem/s",
+     "ver": "clang 18.1.3"
+    }
+   ],
+   "winner": "blood",
+   "winnerNote": "+4.1% vs runner-up",
+   "checksum": "hash=8108364653899506316",
+   "note": "same radix sort algorithm in all three"
+  },
+  {
+   "id": "csv",
+   "start": 25.6,
+   "dur": 6.4,
+   "num": "04",
+   "title": "CSV AGGREGATE",
+   "kicker": "WORKLOAD 04 / 06",
+   "sub": "10,000,000 rows \u00b7 141 MB \u00b7 154 stations \u00b7 1BRC-style",
+   "unit": "ms",
+   "hint": "LOWER IS BETTER",
+   "rows": [
+    {
+     "lang": "blood",
+     "value": 168.8185,
+     "label": "168.8",
+     "extra": "0.84 GB/s",
+     "ver": "0.0.23"
+    },
+    {
+     "lang": "rust",
+     "value": 137.7065,
+     "label": "137.7",
+     "extra": "1.02 GB/s",
+     "ver": "1.99"
+    },
+    {
+     "lang": "c",
+     "value": 136.7755,
+     "label": "136.8",
+     "extra": "1.03 GB/s",
+     "ver": "clang 18.1.3"
+    }
+   ],
+   "winner": "c",
+   "winnerNote": "+0.7% vs Rust \u00b7 1.23\u00d7 Blood",
+   "checksum": "stations=154 \u00b7 sum_count=10000000",
+   "note": "hash-map aggregate: Blood std.Map \u00b7 Rust HashMap+fast hash \u00b7 C open addressing"
+  },
+  {
+   "id": "http",
+   "start": 32.0,
+   "dur": 6.4,
+   "num": "05",
+   "title": "HTTP REQUESTS",
+   "kicker": "WORKLOAD 05 / 06",
+   "sub": "100,000 keep-alive GETs \u00b7 loopback \u00b7 one connection",
+   "unit": "\u00b5s",
+   "hint": "LOWER IS BETTER",
+   "rows": [
+    {
+     "lang": "blood",
+     "value": 9.6687,
+     "label": "9.67",
+     "extra": "103.4k req/s",
+     "ver": "0.0.23"
+    },
+    {
+     "lang": "rust",
+     "value": 9.7249,
+     "label": "9.72",
+     "extra": "102.8k req/s",
+     "ver": "1.99"
+    },
+    {
+     "lang": "c",
+     "value": 9.6826,
+     "label": "9.68",
+     "extra": "103.3k req/s",
+     "ver": "clang 18.1.3"
+    }
+   ],
+   "winner": "blood",
+   "winnerNote": "all within 0.6% \u00b7 syscall-bound",
+   "checksum": "ok=100000",
+   "note": "raw sockets \u00b7 syscall-bound \u00b7 server shared across clients",
+   "tie": true
+  },
+  {
+   "id": "build",
+   "start": 38.400000000000006,
+   "dur": 6.4,
+   "num": "06",
+   "title": "BUILD TIME + SIZE",
+   "kicker": "WORKLOAD 06 / 06",
+   "sub": "clean release build \u00b7 median of 5 \u00b7 full benchmark suite",
+   "hint": "LOWER IS BETTER",
+   "buildRows": [
+    {
+     "lang": "blood",
+     "value": 2.444,
+     "label": "2.44 s",
+     "extra": "",
+     "ver": "0.0.23"
+    },
+    {
+     "lang": "rust",
+     "value": 7.562,
+     "label": "7.56 s",
+     "extra": "",
+     "ver": "1.99"
+    },
+    {
+     "lang": "c",
+     "value": 2.1341,
+     "label": "2.13 s",
+     "extra": "",
+     "ver": "clang 18.1.3"
+    }
+   ],
+   "sizeRows": [
+    {
+     "lang": "blood",
+     "value": 514.1,
+     "label": "514 KB",
+     "extra": "",
+     "ver": "0.0.23"
+    },
+    {
+     "lang": "rust",
+     "value": 722.8,
+     "label": "723 KB",
+     "extra": "",
+     "ver": "1.99"
+    },
+    {
+     "lang": "c",
+     "value": 136.8,
+     "label": "137 KB",
+     "extra": "",
+     "ver": "clang 18.1.3"
+    }
+   ],
+   "buildWinner": "c",
+   "sizeWinner": "c",
+   "checksum": "incremental: Blood 0.17s \u00b7 Rust 2.88s \u00b7 C 1.93s",
+   "note": "cold cache: Blood fresh store \u00b7 Rust cargo clean \u00b7 C single clang call"
+  },
+  {
+   "id": "verdict",
+   "start": 44.800000000000004,
+   "dur": 6.4,
+   "data": {
+    "parse_int": {
+     "winner": "rust",
+     "vals": {
+      "blood": 37.6,
+      "rust": 23.2,
+      "c": 23.6
+     }
+    },
+    "json": {
+     "winner": "c",
+     "vals": {
+      "blood": 10.34,
+      "rust": 7.65,
+      "c": 2.84
+     }
+    },
+    "sort": {
+     "winner": "blood",
+     "vals": {
+      "blood": 53.4,
+      "rust": 55.9,
+      "c": 55.6
+     }
+    },
+    "csv": {
+     "winner": "c",
+     "vals": {
+      "blood": 168.8,
+      "rust": 137.7,
+      "c": 136.8
+     }
+    },
+    "http": {
+     "winner": "blood",
+     "vals": {
+      "blood": 9.67,
+      "rust": 9.72,
+      "c": 9.68
+     }
+    },
+    "build": {
+     "winner": "c",
+     "vals": {
+      "blood": 2.44,
+      "rust": 7.56,
+      "c": 2.13
+     }
+    },
+    "size": {
+     "winner": "c",
+     "vals": {
+      "blood": 514.0,
+      "rust": 723.0,
+      "c": 137.0
+     }
+    }
+   }
+  }
+ ]
+}
