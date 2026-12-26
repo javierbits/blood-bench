@@ -13,8 +13,10 @@ const LANG = {
   blood: { name: 'BLOOD', color: '#dc1f3a', light: '#ff5a72', dark: '#5c0c18', ver: '0.0.23', logo: 'assets/blood.svg', aspect: 340 / 480 },
   rust:  { name: 'RUST',  color: '#f74c00', light: '#ff8a3d', dark: '#5c1d00', ver: '1.99',   logo: 'assets/rust.svg', aspect: 1 },
   c:     { name: 'C',     color: '#659ad2', light: '#9cc8f0', dark: '#1d3a5c', ver: 'clang 18.1.3', logo: 'assets/c.svg', aspect: 1 },
+  csharp:{ name: 'C#',    color: '#9b4fca', light: '#c9a0ee', dark: '#2e1440', ver: 'NativeAOT 10', logo: 'assets/csharp.svg', aspect: 1 },
+  asm:   { name: 'ASM',   color: '#ffb020', light: '#ffd166', dark: '#5c3d00', ver: 'AArch64', logo: 'assets/asm.svg', aspect: 1 },
 };
-const ORDER = ['blood', 'rust', 'c'];
+const ORDER = ['blood', 'rust', 'c', 'csharp', 'asm'];
 
 const SANS = "Inter, system-ui, sans-serif";
 const MONO = "'DejaVu Sans Mono', 'Noto Sans Mono', monospace";
@@ -31,6 +33,12 @@ const easeOutExpo = x => { x = clamp(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10
 const easeOutBack = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
 const easeInOut = x => { x = clamp(x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
 const fade = (t, at, dur = 0.4) => ease(seg(t, at, at + dur));
+const beatPhase = t => {
+  const b = TL.beat, o = TL.beatOffset || 0;
+  let x = (t - o) % b;
+  if (x < 0) x += b;
+  return x;
+};
 
 function rgba(hex, a) {
   const n = parseInt(hex.slice(1), 16);
@@ -271,7 +279,7 @@ function drawChrome(t, slideIdx, slide) {
   ctx.fillStyle = tg; ctx.fillRect(0, 0, W, 70);
   let x = 56;
   for (const l of ORDER) { logo(l, x + 13, 32, 26, { glow: 8, blur: 12 }); x += 38; }
-  txt('BLOOD / RUST / C', 184, 39, { size: 18, mono: true, color: C.muted, ls: 2, weight: 700 });
+  txt('BLOOD / RUST / C / C# / ASM', x + 16, 39, { size: 18, mono: true, color: C.muted, ls: 2, weight: 700 });
   txt('SYSTEM BENCHMARK // ARM64 // 2026', W / 2, 39, { size: 18, mono: true, color: C.faint, ls: 3, align: 'center', weight: 700 });
   txt(`${String(slideIdx + 1).padStart(2, '0')} / ${String(TL.slides.length).padStart(2, '0')}`, W - 56, 39, { size: 20, mono: true, color: C.cyan, ls: 2, align: 'right', weight: 700, glow: C.cyan, blur: 10 });
   // top divider
@@ -287,7 +295,7 @@ function drawChrome(t, slideIdx, slide) {
   ctx.fillStyle = bg; ctx.fillRect(0, H - 64, W, 64);
   ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(0, H - 64, W, 1);
   txt('CHECKSUM VERIFIED · 5 INTERLEAVED RUNS · MEDIAN', 56, H - 26, { size: 16, mono: true, color: C.faint, ls: 2, weight: 700 });
-  txt('BLOOD 0.0.23 · RUST 1.99 · CLANG 18.1.3 · 20-CORE ARM64', W - 56, H - 26, { size: 16, mono: true, color: C.faint, ls: 2, align: 'right', weight: 700 });
+  txt('BLOOD 0.0.23 · RUST 1.99 · CLANG 18.1.3 · C# AOT 10 · AARCH64 ASM · 20-CORE ARM64', W - 56, H - 26, { size: 16, mono: true, color: C.faint, ls: 2, align: 'right', weight: 700 });
 }
 
 // ---------------------------------------------------------------- transitions
@@ -353,8 +361,8 @@ function drawBench(s, tl, t) {
   slideHeader(s, tl);
   const rows = s.rows;
   const max = Math.max(...rows.map(r => r.value));
-  const trackX = 560, trackW = 970, barH = 64;
-  const rowYs = [400, 560, 720];
+  const trackX = 560, trackW = 970, barH = 48;
+  const rowYs = [380, 472, 564, 656, 748];
   const winP = easeOutBack(seg(tl, 2.1, 2.5));
   const winA = seg(tl, 2.05, 2.3);
 
@@ -364,9 +372,9 @@ function drawBench(s, tl, t) {
     const rowA = fade(tl, 0.22 + i * 0.10, 0.4);
     // logo + name + version
     const lgP = easeOutBack(seg(tl, 0.22 + i * 0.10, 0.62 + i * 0.10));
-    logo(r.lang, 152, cy, 86, { alpha: seg(tl, 0.22 + i * 0.10, 0.42 + i * 0.10), scale: 0.7 + 0.3 * lgP, glow: 18 + 10 * Math.exp(-((t % TL.beat) / 0.12)) });
-    txt(L.name, 252, cy + 8, { size: 38, weight: 800, color: L.light, ls: 1, alpha: rowA });
-    txt(r.ver, 252, cy + 36, { size: 20, mono: true, color: C.muted, alpha: rowA });
+    logo(r.lang, 152, cy, 68, { alpha: seg(tl, 0.22 + i * 0.10, 0.42 + i * 0.10), scale: 0.7 + 0.3 * lgP, glow: 18 + 10 * Math.exp(-(beatPhase(t) / 0.12)) });
+    txt(L.name, 252, cy + 4, { size: 31, weight: 800, color: L.light, ls: 1, alpha: rowA });
+    txt(r.ver, 252, cy + 29, { size: 18, mono: true, color: C.muted, alpha: rowA });
 
     // track
     ctx.save();
@@ -400,9 +408,9 @@ function drawBench(s, tl, t) {
     // value
     const valA = seg(tl, 0.35 + i * 0.13, 0.60 + i * 0.13);
     const valStr = countUp(r.value, r.label, p);
-    txt(valStr, 1720, cy + 8, { size: 64, weight: 800, color: C.text, align: 'right', alpha: valA });
-    txt(s.unit, 1734, cy + 8, { size: 26, weight: 600, color: C.muted, align: 'left', alpha: valA });
-    txt(r.extra, 1734, cy + 44, { size: 21, mono: true, color: L.light, align: 'left', alpha: valA * 0.95 });
+    txt(valStr, 1720, cy + 6, { size: 52, weight: 800, color: C.text, align: 'right', alpha: valA });
+    txt(s.unit, 1734, cy + 6, { size: 21, weight: 600, color: C.muted, align: 'left', alpha: valA });
+    txt(r.extra, 1734, cy + 36, { size: 19, mono: true, color: L.light, align: 'left', alpha: valA * 0.95 });
 
     // winner treatment
     if (winA > 0 && !s.tie && r.lang === s.winner) {
@@ -414,10 +422,10 @@ function drawBench(s, tl, t) {
       ctx.shadowColor = L.color; ctx.shadowBlur = 20 + 14 * pulseW;
       ctx.stroke();
       ctx.restore();
-      drawWinnerBadge(r.lang, 252, cy - 44, seg(tl, 2.1, 2.3), winP);
+      drawWinnerBadge(r.lang, 252 + measure(L.name, 32, 800, false, 1) + 16, cy - 8, seg(tl, 2.1, 2.3), winP);
     }
     if (winA > 0 && s.tie) {
-      chip('TIE', 252, cy - 44, { color: C.cyan, size: 16, align: 'left', h: 30, padX: 10, alpha: winA });
+      chip('TIE', 252 + measure(L.name, 32, 800, false, 1) + 16, cy - 8, { color: C.cyan, size: 15, align: 'left', h: 28, padX: 9, alpha: winA });
     }
   });
 
@@ -438,8 +446,8 @@ function drawJson(s, tl, t) {
   slideHeader(s, tl);
   const rows = s.rows;
   const max = Math.max(...rows.flatMap(r => [r.parse, r.write]));
-  const trackX = 560, trackW = 960, barH = 50;
-  const rowYs = [430, 600, 770];
+  const trackX = 560, trackW = 960, barH = 40;
+  const rowYs = [388, 496, 604, 712, 820];
   const winP = easeOutBack(seg(tl, 2.1, 2.5));
   const winA = seg(tl, 2.05, 2.3);
 
@@ -460,9 +468,9 @@ function drawJson(s, tl, t) {
     const cy = rowYs[i];
     const rowA = fade(tl, 0.22 + i * 0.10, 0.4);
     const lgP = easeOutBack(seg(tl, 0.22 + i * 0.10, 0.62 + i * 0.10));
-    logo(r.lang, 152, cy, 86, { alpha: seg(tl, 0.22 + i * 0.10, 0.42 + i * 0.10), scale: 0.7 + 0.3 * lgP, glow: 18 + 10 * Math.exp(-((t % TL.beat) / 0.12)) });
-    txt(L.name, 252, cy + 8, { size: 38, weight: 800, color: L.light, ls: 1, alpha: rowA });
-    txt(r.ver, 252, cy + 36, { size: 20, mono: true, color: C.muted, alpha: rowA });
+    logo(r.lang, 152, cy, 64, { alpha: seg(tl, 0.22 + i * 0.10, 0.42 + i * 0.10), scale: 0.7 + 0.3 * lgP, glow: 18 + 10 * Math.exp(-(beatPhase(t) / 0.12)) });
+    txt(L.name, 252, cy + 4, { size: 30, weight: 800, color: L.light, ls: 1, alpha: rowA });
+    txt(r.ver, 252, cy + 28, { size: 17, mono: true, color: C.muted, alpha: rowA });
 
     // parse bar
     const p1 = easeOutCubicSafe(seg(tl, 0.35 + i * 0.13, 1.2 + i * 0.13));
@@ -472,8 +480,8 @@ function drawJson(s, tl, t) {
     const w2 = Math.max(6, (r.write / max) * trackW * p2);
 
     const bars = [
-      { y: cy - 58, w: w1, p: p1, value: r.parse, label: r.parseLabel, solid: true, delay: 0 },
-      { y: cy + 8, w: w2, p: p2, value: r.write, label: r.writeLabel, solid: false, delay: 0.14 },
+      { y: cy - 44, w: w1, p: p1, value: r.parse, label: r.parseLabel, solid: true, delay: 0 },
+      { y: cy + 6, w: w2, p: p2, value: r.write, label: r.writeLabel, solid: false, delay: 0.14 },
     ];
     for (const b of bars) {
       ctx.save();
@@ -508,27 +516,27 @@ function drawJson(s, tl, t) {
     // values
     const v1A = seg(tl, 0.35 + i * 0.13, 0.6 + i * 0.13);
     const v2A = seg(tl, 0.49 + i * 0.13, 0.74 + i * 0.13);
-    txt(countUp(r.parse, r.parseLabel, p1), 1720, cy - 20, { size: 42, weight: 800, color: C.text, align: 'right', alpha: v1A });
-    txt(countUp(r.write, r.writeLabel, p2), 1720, cy + 46, { size: 34, weight: 700, color: C.muted, align: 'right', alpha: v2A });
-    txt('ms', 1734, cy - 20, { size: 22, weight: 600, color: C.muted, alpha: v1A });
-    txt('ms', 1734, cy + 46, { size: 20, weight: 600, color: C.faint, alpha: v2A });
+    txt(countUp(r.parse, r.parseLabel, p1), 1720, cy - 14, { size: 34, weight: 800, color: C.text, align: 'right', alpha: v1A });
+    txt(countUp(r.write, r.writeLabel, p2), 1720, cy + 34, { size: 28, weight: 700, color: C.muted, align: 'right', alpha: v2A });
+    txt('ms', 1734, cy - 14, { size: 20, weight: 600, color: C.muted, alpha: v1A });
+    txt('ms', 1734, cy + 34, { size: 18, weight: 600, color: C.faint, alpha: v2A });
 
     if (winA > 0 && r.lang === s.winner) {
       const pulseW = 0.5 + 0.5 * Math.sin(t * 9);
       ctx.save();
-      rr(trackX - 4, cy - 62, trackW + 8, 124, 16);
+      rr(trackX - 4, cy - 48, trackW + 8, 98, 14);
       ctx.strokeStyle = rgba(L.light, 0.55 + 0.35 * pulseW);
       ctx.lineWidth = 2.5;
       ctx.shadowColor = L.color; ctx.shadowBlur = 20 + 14 * pulseW;
       ctx.stroke();
       ctx.restore();
-      drawWinnerBadge(r.lang, 252, cy - 44, seg(tl, 2.1, 2.3), winP);
+      drawWinnerBadge(r.lang, 252 + measure(L.name, 30, 800, false, 1) + 14, cy - 10, seg(tl, 2.1, 2.3), winP);
     }
   });
 
   if (winA > 0) {
     const L = LANG[s.winner];
-    txt(`WINNER: ${L.name} — ${s.winnerNote}`, 1800, 880, { size: 24, mono: true, weight: 700, color: L.light, align: 'right', alpha: winA, ls: 1 });
+    txt(`WINNER: ${L.name} — ${s.winnerNote}`, 1800, 896, { size: 24, mono: true, weight: 700, color: L.light, align: 'right', alpha: winA, ls: 1 });
   }
   txt('✓ CHECKSUM ' + s.checksum, 120, 944, { size: 21, mono: true, color: C.muted, alpha: fade(tl, 0.4, 0.4), weight: 600 });
   txt(s.note, 1800, 944, { size: 20, mono: true, color: C.faint, align: 'right', alpha: fade(tl, 0.5, 0.4) });
@@ -540,7 +548,7 @@ function drawBuild(s, tl, t) {
     { x: 120, title: 'CLEAN BUILD TIME', sub: 'seconds · lower is better', rows: s.buildRows, winner: s.buildWinner, unit: 's', offset: 0 },
     { x: 990, title: 'BINARY SIZE', sub: 'KB · lower is better', rows: s.sizeRows, winner: s.sizeWinner, unit: 'KB', offset: 0.14 },
   ];
-  const py = 356, pw = 810, ph = 510;
+  const py = 340, pw = 810, ph = 560;
   const winP = easeOutBack(seg(tl, 2.15, 2.55));
   const winA = seg(tl, 2.1, 2.35);
 
@@ -560,14 +568,14 @@ function drawBuild(s, tl, t) {
     }
 
     const max = Math.max(...pn.rows.map(r => r.value));
-    const trackX = pn.x + 206, trackW = 420, barH = 42;
-    const rowYs = [py + 172, py + 300, py + 428];
+    const trackX = pn.x + 206, trackW = 420, barH = 32;
+    const rowYs = [py + 146, py + 224, py + 302, py + 380, py + 458];
     pn.rows.forEach((r, i) => {
       const L = LANG[r.lang];
       const cy = rowYs[i];
       const ra = fade(tl, 0.3 + i * 0.1 + pn.offset, 0.4);
-      logo(r.lang, pn.x + 64, cy, 50, { alpha: ra, glow: 12 });
-      txt(L.name, pn.x + 100, cy + 8, { size: 25, weight: 800, color: L.light, alpha: ra });
+      logo(r.lang, pn.x + 56, cy, 44, { alpha: ra, glow: 12 });
+      txt(L.name, pn.x + 92, cy + 7, { size: 22, weight: 800, color: L.light, alpha: ra });
       ctx.save();
       rr(trackX, cy - barH / 2, trackW, barH, 10);
       ctx.fillStyle = 'rgba(255,255,255,0.035)'; ctx.fill();
@@ -591,12 +599,12 @@ function drawBuild(s, tl, t) {
       const num = parseFloat(valStr);
       const dec = (valStr.split('.')[1] || '').split(' ')[0].length;
       const shown = (num * p).toFixed(dec) + valStr.slice(valStr.indexOf(' '));
-      txt(shown, pn.x + pw - 34, cy + 10, { size: 34, weight: 800, color: C.text, align: 'right', alpha: vA });
+      txt(shown, pn.x + pw - 34, cy + 9, { size: 28, weight: 800, color: C.text, align: 'right', alpha: vA });
     });
   });
 
-  txt('✓ ' + s.checksum, 120, 944, { size: 21, mono: true, color: C.muted, alpha: fade(tl, 0.4, 0.4), weight: 600 });
-  txt(s.note, 1800, 944, { size: 19, mono: true, color: C.faint, align: 'right', alpha: fade(tl, 0.5, 0.4) });
+  txt('✓ ' + s.checksum, 120, 944, { size: 20, mono: true, color: C.muted, alpha: fade(tl, 0.4, 0.4), weight: 600 });
+  txt(s.note, 1800, 978, { size: 18, mono: true, color: C.faint, align: 'right', alpha: fade(tl, 0.5, 0.4) });
 }
 
 function drawIntro(tl, t, pulse) {
@@ -605,7 +613,7 @@ function drawIntro(tl, t, pulse) {
   txt('SYSTEM BENCHMARK // 2026', W / 2, 164, { size: 24, mono: true, weight: 700, color: C.magenta, ls: 9, align: 'center', alpha: a0, glow: C.magenta, blur: 16 });
 
   // logos
-  const lx = [720, 960, 1200];
+  const lx = [600, 780, 960, 1140, 1320];
   ORDER.forEach((l, i) => {
     const t0 = 0.35 + i * 0.18;
     const p = easeOutBack(seg(tl, t0, t0 + 0.6));
@@ -621,15 +629,17 @@ function drawIntro(tl, t, pulse) {
       ctx.fillStyle = g; ctx.fillRect(lx[i] - 160, 352, 160, 8);
       ctx.restore();
     }
-    logo(l, lx[i], 352, 176, { alpha: a, scale: 0.35 + 0.65 * p, rot: (1 - p) * 0.7 * (i - 1), glow: 30 + 26 * pulse, blur: 36 });
+    logo(l, lx[i], 352, 150, { alpha: a, scale: 0.35 + 0.65 * p, rot: (1 - p) * 0.7 * (i - 2), glow: 30 + 26 * pulse, blur: 36 });
   });
 
   // title
   const parts = [
     ['BLOOD', LANG.blood.color], [' ', C.text], ['vs', '#ffffff'], [' ', C.text],
     ['RUST', LANG.rust.color], [' ', C.text], ['vs', '#ffffff'], [' ', C.text], ['C', LANG.c.color],
+    [' ', C.text], ['vs', '#ffffff'], [' ', C.text], ['C#', LANG.csharp.color],
+    [' ', C.text], ['vs', '#ffffff'], [' ', C.text], ['ASM', LANG.asm.color],
   ];
-  const size = 122, weight = 900;
+  const size = 84, weight = 900;
   let total = 0;
   for (const [s, ] of parts) total += measure(s, size, weight, false, -2);
   let cx = W / 2 - total / 2;
@@ -649,7 +659,7 @@ function drawIntro(tl, t, pulse) {
   txt('FIVE COMMON WORKLOADS · SAME INPUTS · ONE ARM64 MACHINE', W / 2, 728, { size: 27, mono: true, weight: 600, color: C.cyan, ls: 4, align: 'center', alpha: fade(tl, 1.35, 0.45) });
 
   // chips
-  const chips = ['5 INTERLEAVED RUNS', 'CHECKSUM-VERIFIED', 'MEDIAN OF 5', '20-CORE ARM64'];
+  const chips = ['5 LANGUAGES', '5 INTERLEAVED RUNS', 'CHECKSUM-VERIFIED', 'MEDIAN OF 5', '20-CORE ARM64'];
   const cw = chips.map(s => measure(s, 17, 700, true, 1) + 28);
   const gap = 18;
   const totW = cw.reduce((a, b) => a + b, 0) + gap * (chips.length - 1);
@@ -665,6 +675,7 @@ function drawIntro(tl, t, pulse) {
 }
 
 function drawVerdict(s, tl, t, pulse) {
+  const v = s.verdict;
   const a0 = fade(tl, 0.08, 0.45);
   txt('VERDICT', W / 2, 142, { size: 30, mono: true, weight: 700, color: C.cyan, ls: 12, align: 'center', alpha: a0, glow: C.cyan, blur: 18 });
   const dw = 1200 * ease(seg(tl, 0.15, 0.7));
@@ -672,65 +683,60 @@ function drawVerdict(s, tl, t, pulse) {
   dg.addColorStop(0, 'rgba(255,42,109,0)'); dg.addColorStop(0.5, 'rgba(5,217,232,0.8)'); dg.addColorStop(1, 'rgba(255,42,109,0)');
   ctx.fillStyle = dg; ctx.fillRect(W / 2 - dw / 2, 162, dw, 2);
 
-  // big verdict
   const bigP = easeOutBack(seg(tl, 0.3, 0.85));
   const bigA = seg(tl, 0.3, 0.6);
   {
-    const lsz = 148, csz = 148, dsz = 84;
-    const lw = lsz * LANG.c.aspect;
-    const cw0 = measure('C', csz, 900, false, 0);
-    const dw0 = measure('— FASTEST OVERALL', dsz, 900, false, -1);
-    const total = lw + 26 + cw0 + 20 + dw0;
+    const wl = v.winner;
+    const WL = LANG[wl];
+    const lsz = 140, csz = 140, dsz = 76;
+    const lw = lsz * WL.aspect;
+    const nw = measure(WL.name, csz, 900, false, 0);
+    const dw0 = measure(v.headline, dsz, 900, false, -1);
+    const total = lw + 26 + nw + 20 + dw0;
     const sx = (W - total) / 2;
-    logo('c', sx + lw / 2, 266, lsz, { alpha: bigA, scale: 0.5 + 0.5 * bigP, glow: 34 + 22 * pulse, blur: 40 });
-    glitchText('C', sx + lw + 26, 316, { size: csz, weight: 900, color: LANG.c.color, alpha: bigA, glow: LANG.c.color, blur: 36 }, (1 - ease(seg(tl, 0.3, 0.8))) * 14);
-    txt('— FASTEST OVERALL', sx + lw + 26 + cw0 + 20, 300, { size: dsz, weight: 900, color: C.text, ls: -1, alpha: bigA });
+    logo(wl, sx + lw / 2, 262, lsz, { alpha: bigA, scale: 0.5 + 0.5 * bigP, glow: 34 + 22 * pulse, blur: 40 });
+    glitchText(WL.name, sx + lw + 26, 308, { size: csz, weight: 900, color: WL.color, alpha: bigA, glow: WL.color, blur: 36 }, (1 - ease(seg(tl, 0.3, 0.8))) * 14);
+    txt(v.headline, sx + lw + 26 + nw + 20, 296, { size: dsz, weight: 900, color: C.text, ls: -1, alpha: bigA });
   }
-  txt('wins JSON 3.4× · CSV 1.23× · clean build · smallest binary', W / 2, 392, { size: 26, mono: true, weight: 600, color: C.cyan, align: 'center', alpha: fade(tl, 0.75, 0.45), ls: 1 });
+  txt(v.sub, W / 2, 386, { size: 26, mono: true, weight: 600, color: C.cyan, align: 'center', alpha: fade(tl, 0.75, 0.45), ls: 1 });
 
-  // cards
-  const cards = [
-    { lang: 'blood', bullets: ['Wins SORT — 53.4 ms (+4%)', 'Zero dependencies · 386 LOC', 'Incremental build 0.17 s'] },
-    { lang: 'rust', bullets: ['Wins PARSE INT — 23.2 ms (+2%)', 'Ties C on raw compute', 'Cold build 7.56 s · 56 crates'] },
-    { lang: 'c', bullets: ['Wins JSON — 1.65 ms (2.6× Rust)', 'Smallest binary — 137 KB', 'Fastest clean build — 2.13 s'] },
-  ];
-  const cw = 540, ch = 388, cy = 446, gap = 30;
+  const cards = v.cards;
+  const gap = 15, cw = 316, ch = 336, cy = 438;
   cards.forEach((cd, i) => {
     const L = LANG[cd.lang];
     const x = 120 + i * (cw + gap);
-    const p = ease(seg(tl, 0.85 + i * 0.15, 1.35 + i * 0.15));
-    const a = seg(tl, 0.85 + i * 0.15, 1.1 + i * 0.15);
-    const y = cy + (1 - p) * 34;
-    const isWinner = cd.lang === 'c';
+    const p = ease(seg(tl, 0.85 + i * 0.12, 1.3 + i * 0.12));
+    const a = seg(tl, 0.85 + i * 0.12, 1.08 + i * 0.12);
+    const y = cy + (1 - p) * 30;
+    const isWinner = cd.lang === v.winner;
     ctx.save();
     ctx.globalAlpha *= a;
     panel(x, y, cw, ch, { fill: isWinner ? 'rgba(18,30,52,0.90)' : 'rgba(9,11,24,0.84)', stroke: isWinner ? rgba(L.color, 0.85) : C.panelLine, glow: isWinner ? rgba(L.color, 0.35) : null, glowBlur: 34 });
-    if (isWinner) cornerBrackets(x + 10, y + 10, cw - 20, ch - 20, 22, L.light, 0.9);
-    logo(cd.lang, x + 62, y + 70, 78, { glow: 16 + 10 * pulse });
-    txt(L.name, x + 122, y + 72, { size: 40, weight: 800, color: L.light, ls: 1 });
-    txt(L.ver, x + 122, y + 104, { size: 19, mono: true, color: C.muted });
+    if (isWinner) cornerBrackets(x + 10, y + 10, cw - 20, ch - 20, 18, L.light, 0.9);
+    logo(cd.lang, x + 46, y + 58, 56, { glow: 14 + 8 * pulse });
+    txt(L.name, x + 86, y + 58, { size: 30, weight: 800, color: L.light, ls: 1 });
+    txt(L.ver, x + 86, y + 84, { size: 16, mono: true, color: C.muted });
     if (isWinner) {
-      const wp = easeOutBack(seg(tl, 1.45, 1.8));
-      ctx.save(); ctx.translate(x + cw - 52, y + 48); ctx.scale(wp, wp);
-      chip('FASTEST', 0, 0, { color: L.color, filled: true, size: 16, align: 'right', h: 32, padX: 12 });
+      const wp = easeOutBack(seg(tl, 1.4, 1.75));
+      ctx.save(); ctx.translate(x + cw - 28, y + 42); ctx.scale(wp, wp);
+      chip('FASTEST', 0, 0, { color: L.color, filled: true, size: 13, align: 'right', h: 26, padX: 9 });
       ctx.restore();
     }
-    ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(x + 34, y + 136, cw - 68, 1.5);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(x + 26, y + 118, cw - 52, 1.5);
     cd.bullets.forEach((b, bi) => {
-      const ba = fade(tl, 1.15 + i * 0.15 + bi * 0.1, 0.35);
-      txt('▸', x + 38, y + 192 + bi * 62, { size: 24, color: L.color, alpha: ba, weight: 800 });
-      txt(b, x + 66, y + 192 + bi * 62, { size: 24, weight: 600, color: C.text, alpha: ba });
+      const ba = fade(tl, 1.1 + i * 0.12 + bi * 0.09, 0.35);
+      txt('▸', x + 28, y + 166 + bi * 56, { size: 18, color: L.color, alpha: ba, weight: 800 });
+      txt(b, x + 52, y + 166 + bi * 56, { size: 18, weight: 600, color: C.text, alpha: ba });
     });
     ctx.restore();
   });
 
-  // banner
   const bp = easeOutBack(seg(tl, 2.0, 2.45));
   const ba = seg(tl, 2.0, 2.25);
   if (ba > 0) {
     ctx.save();
     ctx.globalAlpha *= ba;
-    const by = 900;
+    const by = 852;
     const bg = ctx.createLinearGradient(120, 0, 1800, 0);
     bg.addColorStop(0, 'rgba(255,42,109,0)'); bg.addColorStop(0.15, 'rgba(255,42,109,0.55)');
     bg.addColorStop(0.5, 'rgba(5,217,232,0.8)'); bg.addColorStop(0.85, 'rgba(255,42,109,0.55)');
@@ -738,9 +744,9 @@ function drawVerdict(s, tl, t, pulse) {
     ctx.fillStyle = bg; ctx.fillRect(120, by - 44, 1680, 2);
     ctx.translate(W / 2, by);
     ctx.scale(0.85 + 0.15 * bp, 0.85 + 0.15 * bp);
-    txt('C WINS ON SPEED · SIZE · BUILD', 0, 0, { size: 46, weight: 900, color: C.text, align: 'center', ls: 2, glow: C.cyan, blur: 26 });
+    txt(v.banner, 0, 0, { size: 42, weight: 900, color: C.text, align: 'center', ls: 2, glow: C.cyan, blur: 26 });
     ctx.restore();
-    txt('BLOOD WINS SORT · RUST WINS INT PARSE · HTTP IS A TIE', W / 2, 958, { size: 22, mono: true, weight: 600, color: C.muted, align: 'center', ls: 2, alpha: fade(tl, 2.3, 0.4) });
+    txt(v.footer, W / 2, 922, { size: 21, mono: true, weight: 600, color: C.muted, align: 'center', ls: 2, alpha: fade(tl, 2.3, 0.4) });
   }
 }
 
@@ -757,7 +763,7 @@ const SLIDE_FN = {
 };
 
 window.drawFrame = (t) => {
-  const pulse = Math.exp(-((t % TL.beat) / 0.10));
+  const pulse = Math.exp(-(beatPhase(t) / 0.12));
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.clearRect(0, 0, W, H);

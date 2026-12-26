@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Run the Blood / Rust / C benchmark suite and verify cross-language checksums."""
+"""Run the Blood / Rust / C / C# (NativeAOT) / AArch64 asm benchmark suite and verify cross-language checksums."""
 import argparse, json, os, statistics, subprocess, sys, time, socket
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LANGS = ["blood", "rust", "c"]
+LANGS = ["blood", "rust", "c", "csharp", "asm"]
 
 # name, argv (without binary), primary metric field(s), checksum fields
 BENCHES = [
@@ -15,18 +15,18 @@ BENCHES = [
 ]
 
 
-def binary(lang, build_dir):
-    if build_dir:
-        return {
-            "blood": os.path.join(ROOT, "blood", "bench"),
-            "rust": os.path.join(ROOT, "rust", "target", "release", "bench"),
-            "c": os.path.join(ROOT, "c", "bench"),
-        }[lang]
+def _bins():
     return {
         "blood": os.path.join(ROOT, "blood", "bench"),
         "rust": os.path.join(ROOT, "rust", "target", "release", "bench"),
         "c": os.path.join(ROOT, "c", "bench"),
-    }[lang]
+        "csharp": os.path.join(ROOT, "csharp", "out", "bench"),
+        "asm": os.path.join(ROOT, "asm", "bench"),
+    }
+
+
+def binary(lang, build_dir=None):
+    return _bins()[lang]
 
 
 def parse_line(line):
@@ -106,7 +106,7 @@ def main():
                     d = run_once(binary(lang, True), argv, args.pin_client)
                     per_lang[lang].append(d)
                     mstr = " ".join(f"{m}={d.get(m)}" for m in metrics)
-                    print(f"  run {r+1} {lang:5s} {mstr} wall={d['_wall_s']:.3f}s", flush=True)
+                    print(f"  run {r+1} {lang:7s} {mstr} wall={d['_wall_s']:.3f}s", flush=True)
 
             # verify checksums identical across all languages and runs
             ref = None
@@ -137,7 +137,7 @@ def main():
                     f"{m} min={s[m]['min']/1e6:.2f}ms med={s[m]['median']/1e6:.2f}ms"
                     for m in metrics
                 )
-                print(f"  {lang:5s} {parts}", flush=True)
+                print(f"  {lang:7s} {parts}", flush=True)
     finally:
         if server is not None:
             server.terminate()

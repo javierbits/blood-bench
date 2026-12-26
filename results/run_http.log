@@ -1,20 +1,32 @@
 == http
-  run 1 blood ns=956306462 wall=0.958s
-  run 1 rust  ns=986416591 wall=0.988s
-  run 1 c     ns=967081191 wall=0.968s
-  run 2 blood ns=973781114 wall=0.976s
-  run 2 rust  ns=972494818 wall=0.974s
-  run 2 c     ns=974979455 wall=0.976s
-  run 3 blood ns=972588626 wall=0.974s
-  run 3 rust  ns=968920077 wall=0.970s
-  run 3 c     ns=962543354 wall=0.964s
-  run 4 blood ns=950612570 wall=0.952s
-  run 4 rust  ns=961182434 wall=0.963s
-  run 4 c     ns=973348593 wall=0.975s
-  run 5 blood ns=966873070 wall=0.968s
-  run 5 rust  ns=983936217 wall=0.986s
-  run 5 c     ns=968260964 wall=0.970s
-  blood ns min=950.61ms med=966.87ms
-  rust  ns min=961.18ms med=972.49ms
-  c     ns min=962.54ms med=968.26ms
+  run 1 blood   ns=952961516 wall=0.956s
+  run 1 rust    ns=954409912 wall=0.956s
+  run 1 c       ns=958063353 wall=0.959s
+  run 1 csharp  ns=989031561 wall=0.992s
+  run 1 asm     ns=965598636 wall=0.967s
+  run 2 blood   ns=954240593 wall=0.956s
+  run 2 rust    ns=946444199 wall=0.948s
+  run 2 c       ns=954957525 wall=0.956s
+  run 2 csharp  ns=966556688 wall=0.969s
+  run 2 asm     ns=954308957 wall=0.956s
+  run 3 blood   ns=958444306 wall=0.960s
+  run 3 rust    ns=951913236 wall=0.954s
+  run 3 c       ns=1170949214 wall=1.172s
+  run 3 csharp  ns=1045665355 wall=1.049s
+  run 3 asm     ns=941831489 wall=0.944s
+  run 4 blood   ns=938558593 wall=0.940s
+  run 4 rust    ns=934230456 wall=0.936s
+  run 4 c       ns=954049504 wall=0.956s
+  run 4 csharp  ns=946177333 wall=0.949s
+  run 4 asm     ns=955222984 wall=0.957s
+  run 5 blood   ns=967221414 wall=0.969s
+  run 5 rust    ns=977283106 wall=0.979s
+  run 5 c       ns=943321045 wall=0.945s
+  run 5 csharp  ns=972250817 wall=0.975s
+  run 5 asm     ns=975241835 wall=0.977s
+  blood   ns min=938.56ms med=954.24ms
+  rust    ns min=934.23ms med=951.91ms
+  c       ns min=943.32ms med=954.96ms
+  csharp  ns min=946.18ms med=972.25ms
+  asm     ns min=941.83ms med=955.22ms
 wrote /home/jvr0x/dev/blood-bench/results/results_http.json

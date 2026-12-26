@@ -1,77 +1,125 @@
 == parse_int
-  run 1 blood ns=191251107 wall=0.244s
-  run 1 rust  ns=115846942 wall=0.166s
-  run 1 c     ns=117835560 wall=0.131s
-  run 2 blood ns=186731306 wall=0.237s
-  run 2 rust  ns=115669228 wall=0.152s
-  run 2 c     ns=121084794 wall=0.136s
-  run 3 blood ns=186698459 wall=0.238s
-  run 3 rust  ns=115666541 wall=0.153s
-  run 3 c     ns=117688136 wall=0.131s
-  run 4 blood ns=191351475 wall=0.244s
-  run 4 rust  ns=116145871 wall=0.167s
-  run 4 c     ns=121268187 wall=0.136s
-  run 5 blood ns=187871632 wall=0.248s
-  run 5 rust  ns=115884862 wall=0.154s
-  run 5 c     ns=117615223 wall=0.132s
-  blood ns min=186.70ms med=187.87ms
-  rust  ns min=115.67ms med=115.85ms
-  c     ns min=117.62ms med=117.84ms
+  run 1 blood   ns=190459360 wall=0.253s
+  run 1 rust    ns=116766442 wall=0.157s
+  run 1 c       ns=119530101 wall=0.133s
+  run 1 csharp  ns=109574487 wall=0.148s
+  run 1 asm     ns=100140414 wall=0.134s
+  run 2 blood   ns=188892225 wall=0.239s
+  run 2 rust    ns=118036631 wall=0.156s
+  run 2 c       ns=126743896 wall=0.145s
+  run 2 csharp  ns=111657338 wall=0.150s
+  run 2 asm     ns=100082941 wall=0.148s
+  run 3 blood   ns=188194522 wall=0.238s
+  run 3 rust    ns=117115549 wall=0.154s
+  run 3 c       ns=118581067 wall=0.132s
+  run 3 csharp  ns=108834592 wall=0.147s
+  run 3 asm     ns=99910556 wall=0.134s
+  run 4 blood   ns=188077320 wall=0.239s
+  run 4 rust    ns=116819546 wall=0.153s
+  run 4 c       ns=121957835 wall=0.137s
+  run 4 csharp  ns=108594461 wall=0.145s
+  run 4 asm     ns=99610169 wall=0.133s
+  run 5 blood   ns=187079535 wall=0.244s
+  run 5 rust    ns=116529671 wall=0.153s
+  run 5 c       ns=123271783 wall=0.141s
+  run 5 csharp  ns=108018200 wall=0.146s
+  run 5 asm     ns=98794593 wall=0.133s
+  blood   ns min=187.08ms med=188.19ms
+  rust    ns min=116.53ms med=116.82ms
+  c       ns min=118.58ms med=121.96ms
+  csharp  ns min=108.02ms med=108.83ms
+  asm     ns min=98.79ms med=99.91ms
 == json
-  run 1 blood parse_ns=56346927 write_ns=47326989 wall=0.129s
-  run 1 rust  parse_ns=43171336 write_ns=33188177 wall=0.096s
-  run 1 c     parse_ns=16551865 write_ns=11822111 wall=0.040s
-  run 2 blood parse_ns=56378224 write_ns=47021387 wall=0.129s
-  run 2 rust  parse_ns=43842972 write_ns=33121441 wall=0.097s
-  run 2 c     parse_ns=16539162 write_ns=11830174 wall=0.041s
-  run 3 blood parse_ns=55815308 write_ns=46968204 wall=0.128s
-  run 3 rust  parse_ns=42933879 write_ns=33106066 wall=0.096s
-  run 3 c     parse_ns=16692761 write_ns=11908561 wall=0.041s
-  run 4 blood parse_ns=56352703 write_ns=47121165 wall=0.129s
-  run 4 rust  parse_ns=43337352 write_ns=33668198 wall=0.097s
-  run 4 c     parse_ns=16482072 write_ns=11952224 wall=0.040s
-  run 5 blood parse_ns=56062236 write_ns=47004109 wall=0.129s
-  run 5 rust  parse_ns=43825387 write_ns=33189842 wall=0.097s
-  run 5 c     parse_ns=16449944 write_ns=11834016 wall=0.040s
-  blood parse_ns min=55.82ms med=56.35ms write_ns min=46.97ms med=47.02ms
-  rust  parse_ns min=42.93ms med=43.34ms write_ns min=33.11ms med=33.19ms
-  c     parse_ns min=16.45ms med=16.54ms write_ns min=11.82ms med=11.83ms
+  run 1 blood   parse_ns=63228323 write_ns=50341241 wall=0.153s
+  run 1 rust    parse_ns=43574826 write_ns=33572681 wall=0.098s
+  run 1 c       parse_ns=17363139 write_ns=11886496 wall=0.042s
+  run 1 csharp  parse_ns=84447547 write_ns=65789563 wall=0.189s
+  run 1 asm     parse_ns=112884614 write_ns=25313213 wall=0.165s
+  run 2 blood   parse_ns=61508750 write_ns=51132564 wall=0.139s
+  run 2 rust    parse_ns=46347364 write_ns=33297483 wall=0.100s
+  run 2 c       parse_ns=17303922 write_ns=11864912 wall=0.042s
+  run 2 csharp  parse_ns=84824235 write_ns=66436063 wall=0.178s
+  run 2 asm     parse_ns=113463787 write_ns=25230652 wall=0.164s
+  run 3 blood   parse_ns=58831465 write_ns=51662614 wall=0.148s
+  run 3 rust    parse_ns=45555213 write_ns=35414366 wall=0.107s
+  run 3 c       parse_ns=17568308 write_ns=11967505 wall=0.042s
+  run 3 csharp  parse_ns=84154198 write_ns=65867915 wall=0.175s
+  run 3 asm     parse_ns=112760340 write_ns=24984683 wall=0.163s
+  run 4 blood   parse_ns=59396336 write_ns=50192822 wall=0.136s
+  run 4 rust    parse_ns=47307245 write_ns=33562377 wall=0.103s
+  run 4 c       parse_ns=17166513 write_ns=11760639 wall=0.041s
+  run 4 csharp  parse_ns=84146166 write_ns=65434472 wall=0.177s
+  run 4 asm     parse_ns=112702722 write_ns=25078029 wall=0.163s
+  run 5 blood   parse_ns=59419085 write_ns=50823199 wall=0.139s
+  run 5 rust    parse_ns=47672640 write_ns=33575740 wall=0.103s
+  run 5 c       parse_ns=16511211 write_ns=11924336 wall=0.041s
+  run 5 csharp  parse_ns=84832203 write_ns=65526857 wall=0.177s
+  run 5 asm     parse_ns=112445825 write_ns=24747097 wall=0.163s
+  blood   parse_ns min=58.83ms med=59.42ms write_ns min=50.19ms med=50.82ms
+  rust    parse_ns min=43.57ms med=46.35ms write_ns min=33.30ms med=33.57ms
+  c       parse_ns min=16.51ms med=17.30ms write_ns min=11.76ms med=11.89ms
+  csharp  parse_ns min=84.15ms med=84.45ms write_ns min=65.43ms med=65.79ms
+  asm     parse_ns min=112.45ms med=112.76ms write_ns min=24.75ms med=25.08ms
 == sort
-  run 1 blood ns=160308189 wall=0.283s
-  run 1 rust  ns=167736276 wall=0.303s
-  run 1 c     ns=166939504 wall=0.227s
-  run 2 blood ns=159906970 wall=0.277s
-  run 2 rust  ns=166581326 wall=0.296s
-  run 2 c     ns=166403501 wall=0.222s
-  run 3 blood ns=159894713 wall=0.278s
-  run 3 rust  ns=166690399 wall=0.297s
-  run 3 c     ns=165888186 wall=0.222s
-  run 4 blood ns=160379309 wall=0.279s
-  run 4 rust  ns=170173137 wall=0.314s
-  run 4 c     ns=167966454 wall=0.232s
-  run 5 blood ns=169963697 wall=0.291s
-  run 5 rust  ns=173438131 wall=0.308s
-  run 5 c     ns=177997867 wall=0.248s
-  blood ns min=159.89ms med=160.31ms
-  rust  ns min=166.58ms med=167.74ms
-  c     ns min=165.89ms med=166.94ms
+  run 1 blood   ns=169549673 wall=0.296s
+  run 1 rust    ns=176763101 wall=0.315s
+  run 1 c       ns=167244388 wall=0.226s
+  run 1 csharp  ns=168904786 wall=0.299s
+  run 1 asm     ns=165408562 wall=0.301s
+  run 2 blood   ns=169631626 wall=0.299s
+  run 2 rust    ns=176924430 wall=0.318s
+  run 2 c       ns=175515889 wall=0.239s
+  run 2 csharp  ns=160651285 wall=0.287s
+  run 2 asm     ns=168807601 wall=0.297s
+  run 3 blood   ns=161279785 wall=0.292s
+  run 3 rust    ns=174312517 wall=0.311s
+  run 3 c       ns=175999542 wall=0.239s
+  run 3 csharp  ns=168373917 wall=0.298s
+  run 3 asm     ns=160214721 wall=0.282s
+  run 4 blood   ns=166087751 wall=0.310s
+  run 4 rust    ns=166402058 wall=0.313s
+  run 4 c       ns=166605996 wall=0.225s
+  run 4 csharp  ns=168651807 wall=0.305s
+  run 4 asm     ns=160672757 wall=0.286s
+  run 5 blood   ns=160218657 wall=0.281s
+  run 5 rust    ns=175805763 wall=0.313s
+  run 5 c       ns=167584694 wall=0.229s
+  run 5 csharp  ns=168624271 wall=0.298s
+  run 5 asm     ns=160526915 wall=0.284s
+  blood   ns min=160.22ms med=166.09ms
+  rust    ns min=166.40ms med=175.81ms
+  c       ns min=166.61ms med=167.58ms
+  csharp  ns min=160.65ms med=168.62ms
+  asm     ns min=160.21ms med=160.67ms
 == csv
-  run 1 blood ns=506455388 wall=0.726s
-  run 1 rust  ns=412738053 wall=0.601s
-  run 1 c     ns=411950464 wall=0.603s
-  run 2 blood ns=505668039 wall=0.724s
-  run 2 rust  ns=413316247 wall=0.597s
-  run 2 c     ns=410036470 wall=0.599s
-  run 3 blood ns=506977453 wall=0.718s
-  run 3 rust  ns=411712639 wall=0.596s
-  run 3 c     ns=411889615 wall=0.596s
-  run 4 blood ns=513610112 wall=0.737s
-  run 4 rust  ns=413119461 wall=0.593s
-  run 4 c     ns=409149343 wall=0.591s
-  run 5 blood ns=506379016 wall=0.725s
-  run 5 rust  ns=413762760 wall=0.594s
-  run 5 c     ns=410326534 wall=0.597s
-  blood ns min=505.67ms med=506.46ms
-  rust  ns min=411.71ms med=413.12ms
-  c     ns min=409.15ms med=410.33ms
+  run 1 blood   ns=507226520 wall=0.711s
+  run 1 rust    ns=411335908 wall=0.585s
+  run 1 c       ns=411668423 wall=0.588s
+  run 1 csharp  ns=524318903 wall=0.746s
+  run 1 asm     ns=526037206 wall=0.739s
+  run 2 blood   ns=506554255 wall=0.709s
+  run 2 rust    ns=410882333 wall=0.587s
+  run 2 c       ns=411382865 wall=0.588s
+  run 2 csharp  ns=523273626 wall=0.740s
+  run 2 asm     ns=531952699 wall=0.753s
+  run 3 blood   ns=517325553 wall=0.774s
+  run 3 rust    ns=423245599 wall=0.635s
+  run 3 c       ns=418110975 wall=0.633s
+  run 3 csharp  ns=548310849 wall=0.814s
+  run 3 asm     ns=530801645 wall=0.783s
+  run 4 blood   ns=510484398 wall=0.755s
+  run 4 rust    ns=411592576 wall=0.590s
+  run 4 c       ns=409063687 wall=0.583s
+  run 4 csharp  ns=523470983 wall=0.745s
+  run 4 asm     ns=527950351 wall=0.740s
+  run 5 blood   ns=506429014 wall=0.709s
+  run 5 rust    ns=411661518 wall=0.598s
+  run 5 c       ns=408750642 wall=0.590s
+  run 5 csharp  ns=541963968 wall=0.779s
+  run 5 asm     ns=528530226 wall=0.747s
+  blood   ns min=506.43ms med=507.23ms
+  rust    ns min=410.88ms med=411.59ms
+  c       ns min=408.75ms med=411.38ms
+  csharp  ns min=523.27ms med=524.32ms
+  asm     ns min=526.04ms med=528.53ms
 wrote /home/jvr0x/dev/blood-bench/results/results_compute.json

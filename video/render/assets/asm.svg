@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <polygon points="50,3 94,27 94,73 50,97 6,73 6,27" fill="#1a1305" stroke="#ffb020" stroke-width="5"/>
+  <text x="50" y="48" font-family="'DejaVu Sans Mono', monospace" font-weight="800" font-size="22" fill="#ffd166" text-anchor="middle">01</text>
+  <text x="50" y="74" font-family="'DejaVu Sans Mono', monospace" font-weight="800" font-size="22" fill="#ffb020" text-anchor="middle">ASM</text>
+</svg>

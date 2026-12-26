@@ -13,10 +13,25 @@ ENV = dict(os.environ)
 ENV["PATH"] = os.path.expanduser("~/.blood/bin") + ":" + ENV.get("PATH", "")
 RUST_ENV = dict(ENV, RUSTFLAGS="-C target-cpu=native")
 
+DOTNET = os.path.expanduser("~/.dotnet/dotnet")
+DOTNET_ENV = dict(
+    ENV,
+    PATH=os.path.expanduser("~/.dotnet") + ":" + ENV.get("PATH", ""),
+    DOTNET_ROOT=os.path.expanduser("~/.dotnet"),
+    DOTNET_CLI_TELEMETRY_OPTOUT="1",
+    DOTNET_NOLOGO="1",
+)
+ASM_SOURCES = [
+    "asm/common.S", "asm/main.S", "asm/sort.S",
+    "asm/csv.S", "asm/json.S", "asm/http.S",
+]
+
 BINARIES = {
     "blood": os.path.join(ROOT, "blood", "bench"),
     "rust": os.path.join(ROOT, "rust", "target", "release", "bench"),
     "c": os.path.join(ROOT, "c", "bench"),
+    "csharp": os.path.join(ROOT, "csharp", "out", "bench"),
+    "asm": os.path.join(ROOT, "asm", "bench"),
 }
 
 
@@ -78,6 +93,38 @@ def build_c():
     )
 
 
+def build_asm():
+    return timed(["clang", "-O2"] + ASM_SOURCES + ["-o", "asm/bench"], cwd=ROOT)
+
+
+def build_csharp_cold():
+    for d in ("obj", "bin", "out"):
+        shutil.rmtree(os.path.join(ROOT, "csharp", d), ignore_errors=True)
+    return timed(
+        [DOTNET, "publish", "-c", "Release", "-r", "linux-arm64",
+         "--self-contained", "true", "-o", "out"],
+        cwd=os.path.join(ROOT, "csharp"), env=DOTNET_ENV,
+    )
+
+
+def build_csharp_warm():
+    timed(
+        [DOTNET, "publish", "-c", "Release", "-r", "linux-arm64",
+         "--self-contained", "true", "-o", "out"],
+        cwd=os.path.join(ROOT, "csharp"), env=DOTNET_ENV,
+    )
+
+
+def build_csharp_incr():
+    src = os.path.join(ROOT, "csharp", "Program.cs")
+    os.utime(src, None)
+    return timed(
+        [DOTNET, "publish", "-c", "Release", "-r", "linux-arm64",
+         "--self-contained", "true", "-o", "out"],
+        cwd=os.path.join(ROOT, "csharp"), env=DOTNET_ENV,
+    )
+
+
 def main():
     runs = 5
     out = {"runs": runs, "languages": {}}
@@ -85,6 +132,8 @@ def main():
         "blood": ("build_blood_cold", "build_blood_incr"),
         "rust": ("build_rust_cold", "build_rust_incr"),
         "c": ("build_c", "build_c"),
+        "csharp": ("build_csharp_cold", "build_csharp_incr"),
+        "asm": ("build_asm", "build_asm"),
     }
     for lang, (cold_fn, incr_fn) in plan.items():
         print(f"== {lang}", flush=True)
@@ -97,6 +146,10 @@ def main():
             build_blood_warm()
         elif lang == "rust":
             timed(["cargo", "build", "--release"], cwd=os.path.join(ROOT, "rust"), env=RUST_ENV)
+        elif lang == "csharp":
+            build_csharp_warm()
+        elif lang == "asm":
+            build_asm()
         for r in range(runs):
             incr.append(eval(incr_fn + "()"))
             print(f"  incr {r+1}: {incr[-1]:.3f}s", flush=True)

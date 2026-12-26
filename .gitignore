@@ -6,6 +6,10 @@ gen/gen
 c/bench
 blood/bench
 rust/target/
+csharp/bin/
+csharp/obj/
+csharp/out/
+asm/bench
 
 # video render byproducts
 video/out/frames/
@@ -20,3 +24,4 @@ video/node_modules
 # video QA scratch
 video/out/qa/
 video/out/preview-*.png
+__pycache__/
